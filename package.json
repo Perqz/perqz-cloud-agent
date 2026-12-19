@@ -1,0 +1,21 @@
+{
+  "name": "@perqz/cloud-agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Perqz Cloud deployment agent (executor) for target servers.",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "tsc -p tsconfig.json && node --test dist/test/agent.test.js dist/test/e2e.test.js",
+    "smoke": "tsc -p tsconfig.json && node dist/test/smoke.js",
+    "start": "node dist/src/index.js",
+    "dry-run": "node dist/src/index.js --dry-run --once"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.0",
+    "typescript": "^5.7.2"
+  }
+}

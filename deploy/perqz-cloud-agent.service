@@ -1,0 +1,25 @@
+[Unit]
+Description=Perqz Cloud Deployment Agent
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/perqz-cloud-agent
+EnvironmentFile=/opt/perqz-cloud-agent/.env
+ExecStart=/usr/bin/env node /opt/perqz-cloud-agent/dist/src/index.js
+Restart=always
+RestartSec=5
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/opt/perqz-cloud-agent /var/lib/perqz-cloud
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=perqz-cloud-agent
+LogRateLimitIntervalSec=30s
+LogRateLimitBurst=1000
+
+[Install]
+WantedBy=multi-user.target
