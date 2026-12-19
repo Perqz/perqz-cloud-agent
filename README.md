@@ -1,5 +1,7 @@
 # Perqz Cloud Deployment Agent
 
+[![Sponsor Perqz](https://img.shields.io/badge/Sponsor-Perqz-ea4aaa?logo=githubsponsors)](https://github.com/sponsors/Perqz)
+
 Standalone Node 20 deployment agent for Perqz Cloud. Polls the control plane for deployment jobs, executes container builds and Caddy reverse-proxy configuration on target servers over SSH, streams ordered logs, and reports heartbeats.
 
 ## Operator Runbook
@@ -34,20 +36,28 @@ Standalone Node 20 deployment agent for Perqz Cloud. Polls the control plane for
 
 ```bash
 # 1. On the fresh Ubuntu VM (as root or sudo user):
+
+[![Sponsor Perqz](https://img.shields.io/badge/Sponsor-Perqz-ea4aaa?logo=githubsponsors)](https://github.com/sponsors/Perqz)
 git clone https://github.com/Perqz/perqz-platform.git /opt/perqz-src
 cd /opt/perqz-src/cloud-agent
 
 # 2. Generate SSH key if targeting localhost/remote hosts without one yet:
+
+[![Sponsor Perqz](https://img.shields.io/badge/Sponsor-Perqz-ea4aaa?logo=githubsponsors)](https://github.com/sponsors/Perqz)
 sudo ssh-keygen -t ed25519 -N "" -f /root/.ssh/perqz_cloud_ed25519
 sudo bash -c 'cat /root/.ssh/perqz_cloud_ed25519.pub >> /root/.ssh/authorized_keys'
 
 # 3. One-shot provision (installs docker, caddy, git, node 20, builds, configures .env, enables systemd):
+
+[![Sponsor Perqz](https://img.shields.io/badge/Sponsor-Perqz-ea4aaa?logo=githubsponsors)](https://github.com/sponsors/Perqz)
 sudo bash deploy/install.sh \
   --api-url "https://perqz.in" \
   --server-id "<SERVER_ID_FROM_ADMIN>" \
   --token "<ONE_TIME_AGENT_TOKEN>"
 
 # 4. Tail live agent logs:
+
+[![Sponsor Perqz](https://img.shields.io/badge/Sponsor-Perqz-ea4aaa?logo=githubsponsors)](https://github.com/sponsors/Perqz)
 sudo journalctl -u perqz-cloud-agent -f
 ```
 
